@@ -1,0 +1,11 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+*.db
+*.sqlite*
+contacts.csv
+*.vcf
+recordings/

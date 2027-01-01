@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bapu School | Receptionist Trial</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><div class="mark">B</div><div><strong>Bapu School</strong><small>Voice receptionist</small></div></div><span class="tag">Simulation only</span></header>
+<main>
+<section class="intro"><div><h1>Office call screening</h1><p>Test the caller's experience and review the inquiry before answering.</p></div><div class="clock"><small>INDIAN STANDARD TIME</small><strong id="clock">—</strong></div></section>
+<div class="notice">No cellular calls are connected. Use fictional names and inquiries only. Do not enter student records or real phone numbers.</div>
+<div class="layout">
+<section class="panel">
+<div class="section-title"><h2>Caller simulator</h2><span class="status" id="callStatus">Ready</span></div>
+<div class="settings"><label>Contact type<select id="trust"><option value="unknown">Unknown caller</option><option value="parent">Saved parent contact</option><option value="staff">Approved staff / management</option></select></label><label>Office hours<select id="hours"><option value="auto">Current time (IST)</option><option value="open">Simulate 10 AM</option><option value="closed">Simulate 7 PM</option></select></label></div>
+<button class="primary" id="start">Start simulated call</button>
+<div id="prompt" class="prompt" aria-live="polite">Start a call to hear the automated greeting.</div>
+<button id="replay" class="quiet" disabled>Play voice prompt</button>
+<div id="menu" hidden><h3>Choose an option</h3><div id="keypad" class="keypad"></div></div>
+<form id="screen" hidden>
+<h3 id="screenTitle">Screening questions</h3>
+<label>Your name<input id="name" maxlength="80" placeholder="e.g. Sample Parent"></label>
+<label id="contextLabel">Class / section or relevant details<input id="context" maxlength="100" placeholder="e.g. Class 7A"></label>
+<label>Brief reason for calling<textarea id="purpose" required maxlength="500" rows="4" placeholder="Enter a fictional inquiry"></textarea></label>
+<button type="button" class="quiet" id="dictate">Dictate inquiry (if supported)</button>
+<p class="fine">Voice recognition is optional and may use your browser provider's service. Use sample data only.</p>
+<button class="primary" type="submit">Send inquiry to office</button>
+</form>
+</section>
+<section class="panel">
+<div class="section-title"><h2>Office inbox</h2><span class="status" id="inboxStatus">No waiting call</span></div>
+<div id="empty" class="empty"><div class="empty-icon">☎</div><h3>Waiting for a caller</h3><p>Screened inquiries appear here before the simulated call connects.</p></div>
+<article id="incoming" hidden>
+<div class="callhead"><span class="pill" id="category"></span><h2 id="caller"></h2><p id="contextOut"></p></div>
+<div class="summary"><div class="section-title"><h3>Call summary</h3><small id="method"></small></div><p id="summary"></p></div>
+<p id="outcome" class="fine" aria-live="polite">Caller waiting for your decision.</p>
+<div class="actions"><button id="accept" class="accept">Accept</button><button id="callback" class="quiet">Callback</button><button id="decline" class="decline">Decline</button></div>
+</article>
+<div class="history"><div class="section-title"><h3>Trial activity</h3><button id="clear" class="link">Clear</button></div><ul id="history"><li>No completed calls.</li></ul></div>
+</section>
+</div>
+<footer>Office hours 09:00–17:00 IST · Daily in this prototype · Voice playback depends on installed browser voices.</footer>
+</main>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
